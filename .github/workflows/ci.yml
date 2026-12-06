@@ -1,74 +1,65 @@
-# https://help.github.com/en/categories/automating-your-workflow-with-github-actions
+name: CI
 
 on:
-  - "pull_request"
-  - "push"
+  push:
+    branches: [ main ]
+  pull_request:
+  schedule:
+    # Weekly, to catch upstream breakages.
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
 
-name: "CI"
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  coding-guidelines:
-    name: "Coding Guidelines"
-
-    runs-on: "ubuntu-latest"
-
-    steps:
-      - name: "Checkout"
-        uses: "actions/checkout@v2"
-
-      - name: "Run friendsofphp/php-cs-fixer"
-        run: "./tools/php-cs-fixer fix --dry-run --show-progress=dots --using-cache=no --verbose"
-
-  type-checker:
-    name: "Type Checker"
-
-    runs-on: "ubuntu-latest"
-
-    steps:
-      - name: "Checkout"
-        uses: "actions/checkout@v2"
-
-      - name: "Update dependencies with composer"
-        run: "./tools/composer update --no-ansi --no-interaction --no-progress"
-
-      - name: "Run vimeo/psalm"
-        run: "./tools/psalm --config=.psalm/config.xml --no-progress --shepherd --show-info=false --stats"
-
   tests:
-    name: "Tests"
-
-    runs-on: "ubuntu-latest"
-
+    name: PHP ${{ matrix.php }} (${{ matrix.deps }} dependencies)
+    runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        php-version:
-          - "8.1"
-          - "8.2"
-
+        php: [ '8.1', '8.2', '8.3', '8.4', '8.5', '8.6' ]
+        deps: [ highest ]
+        include:
+          - { php: '8.1', deps: lowest }
     steps:
-      - name: "Checkout"
-        uses: "actions/checkout@v2"
+      - uses: actions/checkout@v7
 
-      - name: "Install PHP with extensions"
-        uses: "shivammathur/setup-php@v2"
+      - uses: shivammathur/setup-php@v2
         with:
-          php-version: "${{ matrix.php-version }}"
-          coverage: "pcov"
+          php-version: ${{ matrix.php }}
+          extensions: dom, mbstring
+          tools: composer
+          coverage: none
 
-      - name: "Cache dependencies installed with composer"
-        uses: "actions/cache@v1"
-        with:
-          path: "~/.composer/cache"
-          key: "php${{ matrix.php-version }}-composer-${{ matrix.dependencies }}-${{ hashFiles('**/composer.json') }}"
-          restore-keys: "php${{ matrix.php-version }}-composer-${{ matrix.dependencies }}-"
+      - name: Validate composer.json
+        run: composer validate --strict
 
-      - name: "Install dependencies with composer"
-        run: "./tools/composer update --no-ansi --no-interaction --no-progress"
+      - name: Install dependencies
+        run: composer update --no-progress --no-interaction ${{ matrix.deps == 'lowest' && '--prefer-lowest' || '' }}
 
-      - name: "Run tests with phpunit/phpunit"
-        run: "./tools/phpunit --coverage-clover=coverage.xml"
+      - name: Tests
+        run: vendor/bin/phpunit
 
-      - name: "Send code coverage report to Codecov.io"
-        env:
-          CODECOV_TOKEN: "${{ secrets.CODECOV_TOKEN }}"
-        run: "bash <(curl -s https://codecov.io/bash) || true"
+      - name: Smoke test
+        run: |
+          ./phpcpd --version
+          set +e
+          ./phpcpd --min-lines=3 --log-pmd="$RUNNER_TEMP/pmd.xml" tests/fixture
+          test $? -eq 1
+          grep -q '<duplication' "$RUNNER_TEMP/pmd.xml"
+
+  # Single stable check to require in branch protection (used by Renovate automerge).
+  ci-passed:
+    name: CI passed
+    if: always()
+    needs: [ tests ]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check jobs result
+        run: '[ "${{ contains(needs.*.result, ''failure'') || contains(needs.*.result, ''cancelled'') || contains(needs.*.result, ''skipped'') }}" = "false" ]'

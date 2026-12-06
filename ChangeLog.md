@@ -2,7 +2,22 @@
 
 All notable changes in PHPCPD are documented in this file using the [Keep a CHANGELOG](http://keepachangelog.com/) principles.
 
-## [7.0.0] - 2022-MM-DD
+## [6.1.0] - unreleased (johnatas-x/phpcpd fork)
+
+### Changed
+
+* Explicit dependency ranges, tested in CI from the lowest to the latest majors: `phpunit/php-file-iterator` 4 → 7, `phpunit/php-timer` 6 → 9, `sebastian/cli-parser` 2 → 5, `sebastian/version` 4 → 7
+* `--version` shows the real version (6.1.0) instead of `7.0`
+* `replace`s `sebastian/phpcpd`
+* Development tools (PHAR binaries in `tools/`, Phive, Psalm, PHP-CS-Fixer, Ant build) replaced by PHPUnit 10 → 13 through Composer; GitHub Actions CI on PHP 8.1 → 8.6
+
+## [6.0.4] - [6.0.5] (johnatas-x/phpcpd fork)
+
+### Changed
+
+* Allow newer major versions of the `sebastian/*` and `phpunit/*` dependencies
+
+## [7.0.0] - unreleased upstream (code included in this fork since 6.0.4)
 
 ### Added
 

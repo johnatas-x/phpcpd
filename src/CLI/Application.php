@@ -26,7 +26,7 @@ use SebastianBergmann\Version;
 
 final class Application
 {
-    private const VERSION = '7.0';
+    private const VERSION = '6.1.0';
 
     public function run(array $argv): int
     {
@@ -94,7 +94,7 @@ final class Application
     private function printVersion(): void
     {
         printf(
-            'phpcpd %s by Sebastian Bergmann.' . PHP_EOL,
+            'phpcpd %s by Sebastian Bergmann (fork maintained by Johnatas).' . PHP_EOL,
             (new Version(self::VERSION, dirname(__DIR__)))->asString()
         );
     }

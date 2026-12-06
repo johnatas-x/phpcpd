@@ -9,32 +9,31 @@
  */
 namespace SebastianBergmann\PHPCPD\Detector;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use SebastianBergmann\PHPCPD\ArgumentsBuilder;
 use SebastianBergmann\PHPCPD\Detector\Strategy\DefaultStrategy;
 use SebastianBergmann\PHPCPD\Detector\Strategy\StrategyConfiguration;
 use SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTreeStrategy;
 
-/**
- * @covers \SebastianBergmann\PHPCPD\Arguments
- * @covers \SebastianBergmann\PHPCPD\ArgumentsBuilder
- * @covers \SebastianBergmann\PHPCPD\Detector\Detector
- * @covers \SebastianBergmann\PHPCPD\Detector\Strategy\AbstractStrategy
- * @covers \SebastianBergmann\PHPCPD\Detector\Strategy\DefaultStrategy
- * @covers \SebastianBergmann\PHPCPD\Detector\Strategy\StrategyConfiguration
- * @covers \SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTree\ApproximateCloneDetectingSuffixTree
- * @covers \SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTree\CloneInfo
- * @covers \SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTree\PairList
- * @covers \SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTree\Sentinel
- * @covers \SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTree\SuffixTree
- * @covers \SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTree\SuffixTreeHashTable
- * @covers \SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTree\Token
- * @covers \SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTreeStrategy
- *
- * @uses \SebastianBergmann\PHPCPD\CodeClone
- * @uses \SebastianBergmann\PHPCPD\CodeCloneFile
- * @uses \SebastianBergmann\PHPCPD\CodeCloneMap
- */
+#[CoversClass(\SebastianBergmann\PHPCPD\Arguments::class)]
+#[CoversClass(\SebastianBergmann\PHPCPD\ArgumentsBuilder::class)]
+#[CoversClass(\SebastianBergmann\PHPCPD\Detector\Detector::class)]
+#[CoversClass(\SebastianBergmann\PHPCPD\Detector\Strategy\AbstractStrategy::class)]
+#[CoversClass(\SebastianBergmann\PHPCPD\Detector\Strategy\DefaultStrategy::class)]
+#[CoversClass(\SebastianBergmann\PHPCPD\Detector\Strategy\StrategyConfiguration::class)]
+#[CoversClass(\SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTree\ApproximateCloneDetectingSuffixTree::class)]
+#[CoversClass(\SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTree\CloneInfo::class)]
+#[CoversClass(\SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTree\PairList::class)]
+#[CoversClass(\SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTree\Sentinel::class)]
+#[CoversClass(\SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTree\SuffixTree::class)]
+#[CoversClass(\SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTree\SuffixTreeHashTable::class)]
+#[CoversClass(\SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTree\Token::class)]
+#[CoversClass(\SebastianBergmann\PHPCPD\Detector\Strategy\SuffixTreeStrategy::class)]
+#[UsesClass(\SebastianBergmann\PHPCPD\CodeClone::class)]
+#[UsesClass(\SebastianBergmann\PHPCPD\CodeCloneFile::class)]
+#[UsesClass(\SebastianBergmann\PHPCPD\CodeCloneMap::class)]
 final class EditDistanceTest extends TestCase
 {
     public function testEditDistanceWithSuffixtree(): void

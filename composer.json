@@ -1,8 +1,15 @@
 {
     "name": "johnatas-x/phpcpd",
-    "description": "Copy/Paste Detector (CPD) for PHP code.",
-    "homepage": "https://github.com/johnatas-x/phpcpd",
+    "description": "Copy/Paste Detector (CPD) for PHP code: maintained fork of the archived sebastian/phpcpd.",
     "license": "BSD-3-Clause",
+    "type": "library",
+    "keywords": [
+        "phpcpd",
+        "copy-paste",
+        "duplicate-code",
+        "static-analysis",
+        "code-quality"
+    ],
     "authors": [
         {
             "name": "Sebastian Bergmann",
@@ -14,26 +21,25 @@
             "role": "Fork maintainer"
         }
     ],
+    "homepage": "https://github.com/johnatas-x/phpcpd",
     "support": {
-        "issues": "https://github.com/johnatas-x/phpcpd/issues"
+        "issues": "https://github.com/johnatas-x/phpcpd/issues",
+        "source": "https://github.com/johnatas-x/phpcpd"
     },
-    "config": {
-        "platform": {
-            "php": "8.1.0"
-        },
-        "optimize-autoloader": true,
-        "sort-packages": true
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true,
     "require": {
         "php": ">=8.1",
         "ext-dom": "*",
-        "sebastian/cli-parser": ">=2.0",
-        "sebastian/version": ">=4.0",
-        "phpunit/php-file-iterator": ">=4.0",
-        "phpunit/php-timer": ">=6.0",
-        "ext-mbstring": "*"
+        "ext-mbstring": "*",
+        "phpunit/php-file-iterator": "^4.0 || ^5.0 || ^6.0 || ^7.0",
+        "phpunit/php-timer": "^6.0 || ^7.0 || ^8.0 || ^9.0",
+        "sebastian/cli-parser": "^2.0 || ^3.0 || ^4.0 || ^5.0",
+        "sebastian/version": "^4.0 || ^5.0 || ^6.0 || ^7.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.0 || ^13.0"
+    },
+    "replace": {
+        "sebastian/phpcpd": "*"
     },
     "autoload": {
         "classmap": [
@@ -43,9 +49,13 @@
     "bin": [
         "phpcpd"
     ],
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
     "extra": {
         "branch-alias": {
-            "dev-main": "7.0-dev"
+            "dev-main": "6.x-dev"
         }
     }
 }
